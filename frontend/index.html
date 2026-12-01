@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavern Quest Board — Gno.land</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🍺 Tavern Quest Board</h1>
+  <p class="sub">An on-chain bounty board on Gno.land testnet (Onyx). Post a quest, stake a GNOT reward in escrow, and a traveller does the work.</p>
+  <p class="meta">
+    Realm: <code id="realm-path">gno.land/r/g18823sy3l30j4tvsaezz0al60npwgwxtqg5p6k8/tavernboard</code><br>
+    RPC: <code id="rpc-url">https://rpc.onyx.testnets.gno.land:443</code> ·
+    <span id="rpc-status">checking…</span>
+  </p>
+  <nav>
+    <button data-page="" class="active">Board</button>
+    <button data-page="leaderboard">Leaderboard</button>
+    <button data-page="help">How to play</button>
+    <button id="refresh">↻ Refresh</button>
+  </nav>
+</header>
+
+<main>
+  <div id="notice" class="hidden"></div>
+  <article id="content"><p class="loading">Loading the board from the chain…</p></article>
+  <iframe id="gnoweb-fallback" class="hidden" title="Tavern Quest Board on gnoweb"
+    src="https://latest.testnets.gno.land/r/g18823sy3l30j4tvsaezz0al60npwgwxtqg5p6k8/tavernboard"></iframe>
+</main>
+
+<section id="commands">
+  <h2>⚔️ Play from your terminal</h2>
+  <p>This board has no wallet button on purpose: on Gno.land you call the realm with <code>gnokey</code>. Fill in a quest and copy the command.</p>
+  <label>Title <input id="cmd-title" maxlength="80" value="Fetch moonwater" placeholder="Fetch moonwater"></label>
+  <label>Description <input id="cmd-desc" maxlength="500" value="Bring 3 vials from the Moonwell" placeholder="Bring 3 vials from the Moonwell"></label>
+  <label>Reward (GNOT, 1–1,000,000) <input id="cmd-reward" type="number" min="1" max="1000000" value="2"></label>
+  <label>Your gnokey name <input id="cmd-key" value="mykey" placeholder="mykey"></label>
+  <pre id="cmd-out"></pre>
+  <button id="cmd-copy">Copy command</button>
+  <span id="cmd-copied" class="hidden">Copied!</span>
+  <p class="hint">Claim a quest: <code>gnokey maketx call -pkgpath &lt;realm&gt; -func ClaimQuest -args &lt;id&gt; …</code> · Poster confirms with <code>CompleteQuest</code> and the realm pays the claimer. See “How to play” above for the full commands.</p>
+</section>
+
+<footer>
+  <p>Built for the <a href="https://dorahacks.io/hackathon/gnome-tavern/detail">Gnome Tavern Hackathon</a> (DoraHacks) · Testnet only · No real funds · <a href="https://github.com/sawi57003-ops/tavern-quest-board">Source on GitHub</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
