@@ -1,0 +1,55 @@
+/* Tavern Quest Board — parchment & dark wood, no dependencies. */
+:root {
+  --bg: #1c130b;
+  --panel: #f5e9c8;
+  --panel-2: #efe0b4;
+  --ink: #2b1d0e;
+  --muted: #6d5636;
+  --accent: #a16207;
+  --accent-2: #7c2d12;
+  --border: #c9a86a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+header, main, section, footer { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; color: #f5e9c8; }
+header h1 { margin: 0 0 4px; font-size: 2rem; }
+header .sub { margin: 0 0 10px; color: #d9c48f; }
+header .meta { font-size: 0.85rem; color: #b99f6b; }
+header .meta code { color: #ecd9a0; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 20px; }
+nav button, #cmd-copy {
+  font-family: inherit; font-size: 0.95rem; cursor: pointer;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px;
+}
+nav button.active { background: var(--accent); color: #fff7e0; border-color: var(--accent); }
+main { background: var(--panel); border-radius: 12px 12px 0 0; padding: 20px 22px; }
+#content h1, #content h2 { color: var(--accent-2); margin: 0.4em 0 0.3em; }
+#content table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+#content th, #content td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+#content th { background: var(--panel-2); }
+#content a { color: var(--accent); }
+#content code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+#content pre { background: #2b1d0e; color: #f5e9c8; padding: 12px; border-radius: 8px; overflow-x: auto; }
+#content pre code { background: none; color: inherit; padding: 0; }
+#gnoweb-fallback { width: 100%; height: 640px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+#notice { background: #fde68a; border: 1px solid #d97706; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+.hidden { display: none; }
+.loading { color: var(--muted); font-style: italic; }
+#commands { background: var(--panel-2); border-radius: 0 0 12px 12px; padding: 20px 22px; }
+#commands h2 { margin-top: 0; color: var(--accent-2); }
+#commands label { display: block; margin: 8px 0; font-weight: bold; }
+#commands input { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; border: 1px solid var(--border); border-radius: 6px; background: #fffdf4; }
+#cmd-out { background: #2b1d0e; color: #f5e9c8; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; }
+.hint { font-size: 0.9rem; color: var(--muted); }
+.hint code { background: #fffdf4; padding: 1px 4px; border-radius: 4px; }
+footer { color: #b99f6b; font-size: 0.85rem; padding: 18px 16px 30px; }
+footer a { color: #ecd9a0; }
+@media (max-width: 560px) { header h1 { font-size: 1.5rem; } }
