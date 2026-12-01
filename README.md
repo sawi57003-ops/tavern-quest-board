@@ -60,7 +60,7 @@ bash scripts/verify.sh   # 19 checks: full quest lifecycle + negatives + render
 
 - ✅ Built, unit-tested, and verified end-to-end on a local gnodev devnet (19/19 checks, exact on-chain balance proofs).
 - ⏳ Onyx testnet deploy pending: the Onyx faucet requires an hCaptcha solve (see [`BUILD-LOG.md`](BUILD-LOG.md) — faucet section). `scripts/deploy.sh` is ready to run the moment test GNOT is available.
-- Demo video: [`DEMO.md`](DEMO.md)
+- Demo video: [`demo/demo.mp4`](demo/demo.mp4) (69s, screen recording + TTS narration, script in [`DEMO.md`](DEMO.md))
 
 ## License
 

@@ -1,0 +1,5 @@
+This is the Tavern Quest Board — an on-chain bounty board on Gno.land testnet.
+Anyone posts a quest and stakes a GNOT reward. The realm holds it in escrow.
+A traveller claims the quest, does the work, and the poster confirms — the realm pays the claimer, exactly two GNOT, no middleman.
+The guards are on-chain: you cannot claim your own quest, you cannot post below one GNOT, and only the poster can complete or cancel — a cancel refunds in full.
+The board itself is rendered by the realm, and the frontend reads it live from the chain.

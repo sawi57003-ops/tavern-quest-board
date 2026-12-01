@@ -41,6 +41,7 @@
     s = esc(s);
     s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/_([^_]+)_/g, "<em>$1</em>");
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (m, text, href) {
       if (href.charAt(0) === ":") return '<a href="#" data-page="' + esc(href.slice(1)) + '">' + text + "</a>";
       return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + text + "</a>";

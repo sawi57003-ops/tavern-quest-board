@@ -94,3 +94,35 @@ Testnet: Onyx / Test17, chain `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:
   when a value follows (`--broadcast true` breaks parsing).
 - `gnokey qeval` is not a subcommand in v1.8.0; balances via
   `gnokey query bank/balances/<addr>`; views verified via gnoweb Render.
+
+## 2026-12-01 — frontend + GitHub + demo video
+
+- Frontend (`frontend/index.html` + `app.js` + `style.css`, no build
+  step): live board via Onyx RPC `abci_query` `vm/qrender`
+  (Onyx RPC sends `Access-Control-Allow-Origin: *`, verified by curl).
+  Data is base64 markdown under
+  `result.response.ResponseBase.Data`; a small built-in markdown
+  renderer (headings, bold, italic, code, tables, links, lists)
+  renders it, `:quest/1` / `:leaderboard` / `:help` links navigate
+  in-app. Fallback: embedded gnoweb iframe + gnokey command generator
+  (post/claim/complete commands, copy button). `?rpc=<url>` override
+  for local devnet demos. Verified in a real browser against the
+  local devnet: status "live", board table with quest #1 done, command
+  generator output matches the verified gnokey syntax.
+- `scripts/deploy.sh` written for Onyx (addpkg pure package then
+  realm, polls GPAS until the realm renders). NOT run — faucet blocked.
+- GitHub: https://github.com/sawi57003-ops/tavern-quest-board
+  (public, 17 files, all HTTP 201 via gh-api contents API).
+- Demo video: `demo/demo.mp4` (69s, 1280x900, 1.3 MB) — screen
+  recording (Xvfb :99 + extracted Chrome 158 + xterm) + TTS narration
+  (34.9s, `demo/narration.mp3`). Segments: gnoweb board + help,
+  terminal post/claim/complete with real tx hashes, board after flow
+  (1 done), frontend live board + command generator. Verified frame
+  by frame. Fixes found while recording: help page quoted a gas fee
+  (3000ugnot for 5,000,000 gas) below the 1ugnot/1000gas floor —
+  corrected to 1000000ugnot/10000000 (matching the verified commands);
+  frontend renderer lacked italics (`_..._` showed literally) — fixed.
+- Onyx deploy STILL BLOCKED (faucet hCaptcha, no test GNOT). Everything
+  else is done; the only remaining step for the DoraHacks submission is
+  the faucet solve + `bash scripts/deploy.sh` + the submission itself
+  (parent does the DoraHacks submit).

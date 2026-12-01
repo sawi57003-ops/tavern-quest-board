@@ -1,6 +1,6 @@
-# Demo script — Tavern Quest Board (~90 seconds)
+# Demo script — Tavern Quest Board (69 seconds)
 
-Narration is TTS (see `demo/narration.txt`); video is a screen recording of the local devnet (gnoweb + terminal), never AI-generated video.
+Narration is TTS (`demo/narration.mp3`, voice avocado_v2:MAI_03); video is a screen recording of the local devnet (gnoweb + terminal + frontend), never AI-generated video. Final cut: [`demo/demo.mp4`](demo/demo.mp4).
 
 ## Shots
 
